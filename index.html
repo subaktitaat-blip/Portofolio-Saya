@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taat Subakti — Portofolio DPIB, CAD, BIM & RAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger & Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #070510;
+      --bg-card: rgba(20, 16, 42, 0.78);
+      --bg-card-solid: #14102a;
+      --bg-elevated: #1c163b;
+      --border: rgba(139, 92, 246, 0.24);
+      --border-hover: rgba(168, 85, 247, 0.6);
+      --text: #f8fafc;
+      --muted: #a1a1c2;
+      --purple: #8b5cf6;
+      --purple-bright: #a855f7;
+      --indigo: #6366f1;
+      --green: #22c55e;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-text: #fca5a5;
+      --radius: 18px;
+      --shadow-glow: 0 18px 45px rgba(88, 28, 135, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% 10%, rgba(124, 58, 237, 0.24), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 85% 18%, rgba(79, 70, 229, 0.2), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 50% 85%, rgba(109, 40, 217, 0.16), transparent 70%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Word-by-word GSAP animation helper */
+    .word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .word-inner {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    /* Intro Splash Overlay */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.26), transparent 55%),
+        #06040d;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-icons {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .splash-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #c4b5fd;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .splash-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .splash-title span {
+      background: linear-gradient(90deg, #a855f7, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash-url {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 5, 16, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-link {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: linear-gradient(90deg, #c084fc, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .owner-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    body.owner-mode .owner-pill {
+      display: inline-flex;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav a {
+      position: relative;
+      padding: 6px 2px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple-bright), var(--indigo));
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        gap: 14px;
+        font-size: 0.84rem;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #8b5cf6, #818cf8);
+    }
+
+    .btn-secondary {
+      background: rgba(28, 22, 59, 0.85);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: rgba(39, 31, 80, 0.95);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.79rem;
+      border-radius: 9px;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+
+    /* Owner-only controls visibility */
+    .owner-only {
+      display: none !important;
+    }
+
+    body.owner-mode .owner-only {
+      display: inline-flex !important;
+    }
+
+    body.owner-mode .owner-only-block {
+      display: block !important;
+    }
+
+    .owner-only-block {
+      display: none !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      color: #d8b4fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.2vw, 3.85rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-title .line-accent {
+      display: block;
+      background: linear-gradient(90deg, #a855f7, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-role {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--purple-bright);
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+      max-width: 60ch;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag-chip {
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(20, 16, 42, 0.9);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(20, 16, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .social-btn:hover {
+      color: #ffffff;
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Right Architectural Visual Card */
+    .hero-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(12px);
+    }
+
+    .blueprint-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      background: #0b081a;
+      margin-bottom: 14px;
+    }
+
+    .blueprint-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-visual-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-visual-caption strong {
+      color: #f8fafc;
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 54px 0;
+    }
+
+    .section-center-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-center-head h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      color: #d8b4fe;
+      margin-bottom: 8px;
+    }
+
+    .section-center-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 64ch;
+      margin: 0 auto;
+    }
+
+    /* About Me Section */
+    .about-top {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .about-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-greeting {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #c084fc;
+      margin-bottom: 6px;
+    }
+
+    .about-name {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .about-story p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .about-story p:last-of-type {
+      margin-bottom: 22px;
+    }
+
+    .about-quote-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.09);
+      border-left: 3px solid var(--purple-bright);
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+
+    .about-avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.65), rgba(99, 102, 241, 0.35), rgba(15, 23, 42, 0.9));
+      box-shadow: 0 0 45px rgba(139, 92, 246, 0.28);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d091f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar-monogram {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c084fc, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .avatar-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .about-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .about-stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    /* Showcase Tab Bar */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .tab-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.34), rgba(79, 70, 229, 0.26));
+      border-color: rgba(168, 85, 247, 0.75);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(109, 40, 217, 0.28);
+    }
+
+    .owner-banner {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: #dcfce7;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Per-App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease;
+    }
+
+    .app-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .app-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(28, 22, 59, 0.65);
+    }
+
+    .app-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-ext-badge {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(139, 92, 246, 0.2);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .app-top-bar h3 {
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .app-top-bar small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Single Image Slot */
+    .single-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #090616;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .single-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .img-control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(15, 11, 33, 0.9);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .img-control-bar span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .img-control-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .app-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .app-summary {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* Owner-only Upload Box */
+    .upload-box {
+      border: 1.5px dashed rgba(168, 85, 247, 0.42);
+      border-radius: 13px;
+      padding: 15px;
+      text-align: center;
+      background: rgba(12, 9, 27, 0.68);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .upload-box.dragover {
+      border-color: var(--purple-bright);
+      background: rgba(139, 92, 246, 0.14);
+    }
+
+    .upload-box p {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .upload-box small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .uploaded-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .uploaded-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(28, 22, 59, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .uploaded-info {
+      min-width: 0;
+    }
+
+    .uploaded-name {
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .uploaded-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .uploaded-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+
+    /* Secondary Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .comp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .comp-card h4 {
+      font-size: 1.02rem;
+      color: #e9d5ff;
+      margin-bottom: 8px;
+    }
+
+    .comp-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stack-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+
+    .stack-code {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.18);
+      color: #d8b4fe;
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .stack-tile strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .stack-tile span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+    }
+
+    .panel-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(10, 8, 24, 0.82);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--purple-bright);
+    }
+
+    .connect-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .connect-box h4 {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .connect-chip {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(28, 22, 59, 0.75);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .connect-chip:hover {
+      border-color: var(--border-hover);
+    }
+
+    .connect-chip span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .connect-chip strong {
+      font-size: 0.84rem;
+      color: #f8fafc;
+    }
+
+    .note-item {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(28, 22, 59, 0.65);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .note-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .note-head strong {
+      color: #e9d5ff;
+    }
+
+    .note-head span {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .note-item p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .owner-trigger {
+      color: inherit;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(4, 2, 12, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-hover);
+      border-radius: 18px;
+      max-width: 900px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-card img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #070510;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      background: var(--bg-elevated);
+      color: #f8fafc;
+      border: 1px solid var(--purple-bright);
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      box-shadow: var(--shadow-glow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-icons">
+      <div class="splash-icon-box">CAD</div>
+      <div class="splash-icon-box">BIM</div>
+      <div class="splash-icon-box">RAB</div>
+    </div>
+    <h1 class="splash-title">Welcome To My<br /><span>DPIB Portfolio</span></h1>
+    <p class="splash-url">Taat Subakti · XI DPIB 3 SMKN 1 Bukateja</p>
+    <button type="button" class="btn btn-primary" id="enterSiteBtn">Masuk ke Portofolio</button>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand-group">
+        <a href="#home" class="brand-link">TaatSubakti.</a>
+        <span class="owner-pill">Mode Owner Aktif</span>
+      </div>
+      <nav aria-label="Navigasi Utama">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">Desain Pemodelan &amp; Informasi Bangunan</div>
+          <h1 class="hero-title">
+            BIM &amp; CAD
+            <span class="line-accent">Drafter</span>
+          </h1>
+          <div class="hero-role">
+            <span id="typedRole"></span><span class="caret"></span>
+          </div>
+          <p class="hero-desc">
+            Portofolio teknis <strong>Taat Subakti</strong> dari kelas <strong>XI DPIB 3 SMKN 1 Bukateja</strong>. Menyajikan penyusunan gambar kerja arsitektur dan struktur 2D, pemodelan bangunan 3D berbasis BIM, studi massa eksterior, serta perhitungan volume pekerjaan dan Rencana Anggaran Biaya (RAB) yang rapi dan terukur.
+          </p>
+          <div class="hero-tags">
+            <span class="tag-chip">AutoCAD (.dwg)</span>
+            <span class="tag-chip">Autodesk Revit (.rvt)</span>
+            <span class="tag-chip">SketchUp (.skp)</span>
+            <span class="tag-chip">Excel (.xlsx / .xls / .csv)</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-primary">Lihat Proyek &amp; File</a>
+            <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+          <div class="social-row">
+            <a href="https://subaktitaat-blip.github.io/Taat-Subakti-Portofolio-/" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">GH</a>
+            <a href="https://www.tiktok.com/@opqrstaat" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok">TT</a>
+            <a href="mailto:subaktitaat@gmail.com" class="social-btn" title="Email">@</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="blueprint-frame">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Gambar Kerja dan Pemodelan Bangunan DPIB">
+              <defs>
+                <linearGradient id="purpleBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.08" />
+                </linearGradient>
+                <pattern id="cadGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(168, 85, 247, 0.12)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="640" height="400" fill="#0b081b" />
+              <rect width="640" height="400" fill="url(#cadGrid)" />
+              <rect x="24" y="24" width="592" height="352" rx="14" fill="url(#purpleBlue)" stroke="rgba(168,85,247,0.35)" stroke-width="1.5" />
+
+              <!-- Plan / Elevation Sketch -->
+              <rect x="56" y="64" width="230" height="175" rx="6" fill="rgba(15, 23, 42, 0.72)" stroke="#a855f7" stroke-width="2" />
+              <line x1="155" y1="64" x2="155" y2="239" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6 4" />
+              <line x1="56" y1="152" x2="286" y2="152" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6 4" />
+              <rect x="76" y="84" width="60" height="50" fill="none" stroke="#c4b5fd" stroke-width="1.5" />
+              <rect x="174" y="84" width="90" height="134" fill="none" stroke="#c4b5fd" stroke-width="1.5" />
+              <rect x="76" y="168" width="60" height="50" fill="none" stroke="#c4b5fd" stroke-width="1.5" />
+
+              <!-- Isometric 3D Massing -->
+              <polygon points="445,88 560,136 445,184 330,136" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="2" />
+              <polygon points="330,136 445,184 445,264 330,216" fill="rgba(99,102,241,0.22)" stroke="#818cf8" stroke-width="2" />
+              <polygon points="445,184 560,136 560,216 445,264" fill="rgba(124,58,237,0.32)" stroke="#a855f7" stroke-width="2" />
+
+              <!-- Bottom Title Block -->
+              <rect x="56" y="264" width="528" height="84" rx="10" fill="rgba(10, 8, 24, 0.85)" stroke="rgba(148,163,184,0.22)" />
+              <text x="76" y="296" fill="#f8fafc" font-family="Arial, sans-serif" font-size="16" font-weight="700">PROYEK RUMAH 1 LANTAI (A111) · SKALA 1:100</text>
+              <text x="76" y="322" fill="#a1a1c2" font-family="Arial, sans-serif" font-size="13">2D Drafting (DWG) · BIM 3D (RVT) · Massa 3D (SKP) · Volume &amp; RAB (XLSX)</text>
+              <rect x="462" y="282" width="104" height="44" rx="8" fill="rgba(139,92,246,0.2)" stroke="#a855f7" />
+              <text x="514" y="309" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="13" font-weight="700">XI DPIB 3</text>
+            </svg>
+          </div>
+          <div class="hero-visual-caption">
+            <div>
+              <strong>Paket DED &amp; Berkas Proyek</strong>
+              <span>Terintegrasi 4 perangkat lunak utama</span>
+            </div>
+            <span class="tag-chip">SMKN 1 Bukateja</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+      <div class="container">
+        <div class="section-center-head">
+          <h2 class="gsap-words">About Me</h2>
+          <p>Mengubah konsep desain dan perhitungan teknis bangunan menjadi dokumen kerja yang jelas, presisi, dan siap diterapkan.</p>
+        </div>
+
+        <div class="about-top">
+          <div class="about-story">
+            <div class="about-greeting">Hello, I'm</div>
+            <h3 class="about-name gsap-words">Taat Subakti</h3>
+            <p>
+              Saya adalah siswa kelas <strong>XI DPIB 3</strong> di <strong>SMK Negeri 1 Bukateja</strong> yang menekuni bidang <strong>Desain Pemodelan dan Informasi Bangunan (DPIB)</strong>. Sejak awal belajar gambar teknik, saya terbiasa memperhatikan ketelitian garis, kerapian notasi, kesesuaian skala, serta kejelasan informasi antara gambar rencana dan detail konstruksi.
+            </p>
+            <p>
+              Dalam alur kerja sehari-hari, saya menggunakan <strong>AutoCAD</strong> untuk menyusun gambar kerja 2D (denah, tampak, potongan, dan detail), <strong>Autodesk Revit</strong> untuk pemodelan BIM arsitektural dan struktural, <strong>SketchUp</strong> untuk eksplorasi massa dan visualisasi 3D bangunan, serta <strong>Microsoft Excel</strong> untuk merekapitulasi volume pekerjaan dan menyusun Rencana Anggaran Biaya (RAB).
+            </p>
+            <p>
+              Selain praktik komputer dan gambar teknik, saya juga terbiasa bekerja sama dalam tugas kelompok, menyusun dokumentasi proyek, serta melatih kedisiplinan dan ketelitian agar setiap berkas gambar maupun perhitungan dapat dipahami dengan mudah oleh rekan tim, pembimbing, maupun penilai proyek.
+            </p>
+
+            <div class="about-quote-box">
+              "Gambar kerja yang rapi dan perhitungan yang terstruktur adalah fondasi penting agar rencana bangunan dapat diwujudkan dengan aman dan tepat."
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="#portfolio" class="btn btn-primary">Eksplorasi Proyek &amp; File</a>
+              <a href="#contact" class="btn btn-secondary">Kirim Pesan</a>
+            </div>
+          </div>
+
+          <div class="about-avatar-wrap">
+            <div class="avatar-ring">
+              <div class="avatar-inner">
+                <div class="avatar-monogram">TS</div>
+                <div class="avatar-sub">Taat Subakti</div>
+                <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 2px;">XI DPIB 3 · SMKN 1 Bukateja</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-stats-row">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">File Proyek</div>
+              <div class="stat-desc">Total berkas tersedia</div>
+            </div>
+            <div class="stat-num" id="statUploadedFiles">0</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Aplikasi Utama</div>
+              <div class="stat-desc">DWG · RVT · SKP · XLSX</div>
+            </div>
+            <div class="stat-num">4</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Jenjang &amp; Kelas</div>
+              <div class="stat-desc">SMKN 1 Bukateja</div>
+            </div>
+            <div class="stat-num" style="font-size: 1.45rem;">XI DPIB 3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Showcase -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-center-head">
+          <h2 class="gsap-words">Portfolio Showcase</h2>
+          <p>Setiap aplikasi menampilkan satu gambar pratinjau utama beserta daftar berkas proyek yang dapat diunduh.</p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Kategori Portofolio">
+          <button type="button" class="tab-btn active" data-tab="projects" role="tab" aria-selected="true">
+            Proyek per Aplikasi (Gambar &amp; File)
+          </button>
+          <button type="button" class="tab-btn" data-tab="competencies" role="tab" aria-selected="false">
+            Kompetensi DPIB
+          </button>
+          <button type="button" class="tab-btn" data-tab="stack" role="tab" aria-selected="false">
+            Software Stack
+          </button>
+        </div>
+
+        <!-- Tab 1: Projects per App -->
+        <div class="tab-panel active" id="panel-projects" role="tabpanel">
+          <!-- Owner Control Bar (Only visible to Owner) -->
+          <div class="owner-banner owner-only" style="width: 100%;">
+            <span>
+              <strong>Panel Owner Aktif:</strong> Kamu dapat mengganti 1 gambar utama dan mengunggah/menghapus file proyek di setiap aplikasi. Pengunjung biasa hanya melihat gambar dan mengunduh file.
+            </span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="resetAllBtn">Reset Lokal</button>
+              <button type="button" class="btn btn-danger btn-sm" id="exitOwnerBtn">Keluar Mode Owner</button>
+            </div>
+          </div>
+
+          <div class="apps-grid" id="appsGrid"></div>
+        </div>
+
+        <!-- Tab 2: Competencies -->
+        <div class="tab-panel" id="panel-competencies" role="tabpanel">
+          <div class="comp-grid">
+            <div class="comp-card">
+              <h4>Gambar Kerja Arsitektur &amp; Struktur 2D</h4>
+              <p>Menyusun denah, tampak 4 sisi, potongan melintang dan memanjang, garis as, dimensi, elevasi lantai, serta detail pondasi dan konstruksi dengan standar penulisan yang rapi.</p>
+            </div>
+            <div class="comp-card">
+              <h4>Pemodelan Informasi Bangunan (BIM)</h4>
+              <p>Membangun model bangunan terintegrasi yang menggabungkan elemen arsitektur dan struktur sehingga koordinasi bentuk, tata ruang, dan lembar gambar lebih terstruktur.</p>
+            </div>
+            <div class="comp-card">
+              <h4>Studi Massa &amp; Visualisasi 3D</h4>
+              <p>Mengembangkan bentuk fasad, proporsi ruang luar, peletakan bukaan cahaya dan ventilasi, serta karakter material untuk memperjelas konsep desain bangunan.</p>
+            </div>
+            <div class="comp-card">
+              <h4>Perhitungan Volume &amp; Rencana Anggaran Biaya (RAB)</h4>
+              <p>Menghitung volume pekerjaan persiapan, galian dan urugan tanah, pasangan batu kali, beton bertulang, hingga rekapitulasi kebutuhan biaya secara sistematis di spreadsheet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Software Stack -->
+        <div class="tab-panel" id="panel-stack" role="tabpanel">
+          <div class="stack-grid">
+            <div class="stack-tile">
+              <div class="stack-code">.DWG</div>
+              <strong>AutoCAD</strong>
+              <span>2D Drafting &amp; Gambar Kerja</span>
+            </div>
+            <div class="stack-tile">
+              <div class="stack-code">.RVT</div>
+              <strong>Autodesk Revit</strong>
+              <span>BIM Arsitektur &amp; Struktur</span>
+            </div>
+            <div class="stack-tile">
+              <div class="stack-code">.SKP</div>
+              <strong>SketchUp</strong>
+              <span>3D Modeling &amp; Fasad</span>
+            </div>
+            <div class="stack-tile">
+              <div class="stack-code">.XLSX / .CSV</div>
+              <strong>Microsoft Excel</strong>
+              <span>Volume Pekerjaan &amp; RAB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-center-head">
+          <h2 class="gsap-words">Contact Me</h2>
+          <p>Tertarik berdiskusi mengenai gambar kerja, pemodelan 3D, atau proyek DPIB? Hubungi saya melalui form atau kanal di bawah.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel-box">
+            <h3>Get in Touch</h3>
+            <p class="panel-sub">Kirim pesan langsung ke email atau WhatsApp saya.</p>
+            <form id="contactForm">
+              <div class="field">
+                <label for="cName">Nama</label>
+                <input type="text" id="cName" placeholder="Masukkan nama Anda" required />
+              </div>
+              <div class="field">
+                <label for="cEmail">Email</label>
+                <input type="email" id="cEmail" placeholder="nama@email.com" required />
+              </div>
+              <div class="field">
+                <label for="cMsg">Pesan</label>
+                <textarea id="cMsg" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="submit" class="btn btn-primary">Kirim via Email</button>
+                <button type="button" class="btn btn-secondary" id="waDirectBtn">Kirim via WhatsApp</button>
+              </div>
+            </form>
+
+            <div class="connect-box">
+              <h4>Connect With Me</h4>
+              <div class="connect-grid">
+                <a href="tel:087832795170" class="connect-chip">
+                  <span>WhatsApp / Telepon</span>
+                  <strong>087832795170</strong>
+                </a>
+                <a href="mailto:subaktitaat@gmail.com" class="connect-chip">
+                  <span>Email Publik</span>
+                  <strong>subaktitaat@gmail.com</strong>
+                </a>
+                <a href="https://www.tiktok.com/@opqrstaat" target="_blank" rel="noopener noreferrer" class="connect-chip">
+                  <span>TikTok</span>
+                  <strong>@opqrstaat</strong>
+                </a>
+                <a href="https://subaktitaat-blip.github.io/Taat-Subakti-Portofolio-/" target="_blank" rel="noopener noreferrer" class="connect-chip">
+                  <span>GitHub Pages</span>
+                  <strong>Portofolio Web</strong>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3>Catatan Pengunjung</h3>
+            <p class="panel-sub">Tinggalkan catatan singkat atau apresiasi pada halaman ini.</p>
+            <form id="noteForm">
+              <div class="field">
+                <label for="nAuthor">Nama</label>
+                <input type="text" id="nAuthor" placeholder="Nama Anda" required />
+              </div>
+              <div class="field">
+                <label for="nText">Catatan / Komentar</label>
+                <textarea id="nText" rows="3" placeholder="Tulis catatan atau masukan..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Kirim Catatan</button>
+            </form>
+            <div id="notesContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="owner-trigger" id="ownerSecretTrigger" title="Taat Subakti">© 2026 Taat Subakti</span> — XI DPIB 3 · SMKN 1 Bukateja. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Pratinjau Gambar</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeModalBtn">Tutup</button>
+      </div>
+      <img id="modalImage" src="" alt="" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================
+    // KONFIGURASI FILE & GAMBAR REPOSITORI GITHUB (UNTUK SEMUA PENGUNJUNG)
+    // Jika kamu menaruh file di folder repositori GitHub (misal assets/...),
+    // daftarkan di sini agar otomatis tampil untuk semua pengunjung.
+    // =========================================================
+    const REPO_ASSETS = {
+      autocad: {
+        imageUrl: "", // contoh: "assets/images/autocad-preview.jpg"
+        imageCaption: "",
+        files: [
+          // contoh: { name: "Denah_Rumah_1_Lantai.dwg", url: "assets/files/Denah_Rumah_1_Lantai.dwg", sizeLabel: "GitHub Repo" }
+        ]
+      },
+      revit: {
+        imageUrl: "",
+        imageCaption: "",
+        files: []
+      },
+      sketchup: {
+        imageUrl: "",
+        imageCaption: "",
+        files: []
+      },
+      excel: {
+        imageUrl: "",
+        imageCaption: "",
+        files: []
+      }
+    };
+
+    // =========================================================
+    // MODE OWNER (Hanya pemilik yang bisa melihat tombol upload & ganti gambar)
+    // Cara aktifkan:
+    // 1. Buka URL dengan ?owner=1 (contoh: .../#portfolio?owner=1 atau .../?owner=1)
+    // 2. Atau klik 5x tulisan "© 2026 Taat Subakti" di bagian paling bawah (footer)
+    // =========================================================
+    const OWNER_KEY = "taat_portfolio_is_owner_v1";
+
+    function isOwnerActive() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("owner") === "1") {
+        localStorage.setItem(OWNER_KEY, "true");
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, "", cleanUrl);
+      } else if (params.get("owner") === "0") {
+        localStorage.removeItem(OWNER_KEY);
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, "", cleanUrl);
+      }
+      return localStorage.getItem(OWNER_KEY) === "true";
+    }
+
+    function applyOwnerMode(enabled) {
+      if (enabled) {
+        localStorage.setItem(OWNER_KEY, "true");
+        document.body.classList.add("owner-mode");
+      } else {
+        localStorage.removeItem(OWNER_KEY);
+        document.body.classList.remove("owner-mode");
+      }
+    }
+
+    applyOwnerMode(isOwnerActive());
+
+    // 5x click secret trigger on footer copyright
+    let footerClicks = 0;
+    let footerTimer = null;
+    document.getElementById("ownerSecretTrigger").addEventListener("click", () => {
+      footerClicks += 1;
+      clearTimeout(footerTimer);
+      footerTimer = setTimeout(() => { footerClicks = 0; }, 1600);
+      if (footerClicks >= 5) {
+        footerClicks = 0;
+        const next = !document.body.classList.contains("owner-mode");
+        applyOwnerMode(next);
+        showToast(next ? "Mode Owner diaktifkan di browser ini." : "Mode Owner dinonaktifkan.");
+      }
+    });
+
+    document.getElementById("exitOwnerBtn").addEventListener("click", () => {
+      applyOwnerMode(false);
+      showToast("Keluar dari Mode Owner (tampilan pengunjung biasa).");
+    });
+
+    // =========================================================
+    // LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER (Judul per Kata)
+    // =========================================================
+    let lenisInstance = null;
+    if (typeof Lenis !== "undefined") {
+      lenisInstance = new Lenis({
+        duration: 1.1,
+        smoothWheel: true
+      });
+      function raf(time) {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    function initGsapWordHeadings() {
+      if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (lenisInstance) {
+        lenisInstance.on("scroll", ScrollTrigger.update);
+      }
+
+      document.querySelectorAll(".gsap-words").forEach((heading) => {
+        const rawText = heading.textContent.trim();
+        const words = rawText.split(/\s+/);
+        heading.innerHTML = words
+          .map((w) => `<span class="word-wrap"><span class="word-inner">${w}</span></span>`)
+          .join(" ");
+
+        const targets = heading.querySelectorAll(".word-inner");
+        gsap.fromTo(
+          targets,
+          { yPercent: 115, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.72,
+            ease: "power3.out",
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              once: true
+            }
+          }
+        );
+      });
+    }
+
+    // =========================================================
+    // DATA APLIKASI (1 Gambar Utama + File Proyek per Aplikasi)
+    // =========================================================
+    function makePreviewSvg(appTitle, subtitle, startColor, endColor) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${startColor}" />
+              <stop offset="100%" stop-color="${endColor}" />
+            </linearGradient>
+            <pattern id="pGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="960" height="600" fill="url(#bgGrad)" />
+          <rect width="960" height="600" fill="url(#pGrid)" />
+          <rect x="46" y="46" width="868" height="508" rx="18" fill="rgba(7, 5, 16, 0.56)" stroke="rgba(192, 132, 252, 0.35)" stroke-width="2" />
+          <text x="86" y="238" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="700">${appTitle}</text>
+          <text x="86" y="294" fill="#ddd6fe" font-family="Arial, sans-serif" font-size="23">${subtitle}</text>
+          <text x="86" y="495" fill="#94a3b8" font-family="Arial, sans-serif" font-size="18">Taat Subakti · XI DPIB 3 SMKN 1 Bukateja</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    const APPS = [
+      {
+        id: "autocad",
+        name: "AutoCAD",
+        badge: ".DWG",
+        accept: ".dwg",
+        role: "Gambar Kerja 2D Arsitektur & Struktur",
+        desc: "Penyusunan denah, tampak 4 sisi, potongan melintang & memanjang, garis as, dimensi, notasi elevasi, dan kop standar.",
+        defaultImg: makePreviewSvg("AutoCAD — Gambar Kerja 2D (.DWG)", "Denah, Tampak, Potongan & Detail Pondasi — Skala 1:100", "#1e1035", "#4c1d95"),
+        defaultCaption: "Gambar Kerja 2D AutoCAD"
+      },
+      {
+        id: "revit",
+        name: "Autodesk Revit",
+        badge: ".RVT",
+        accept: ".rvt",
+        role: "Pemodelan BIM Arsitektural & Struktural",
+        desc: "Model 3D terintegrasi mulai dari pondasi, kolom, ringbalk, atap, hingga penyusunan lembar gambar proyek.",
+        defaultImg: makePreviewSvg("Autodesk Revit — Model BIM 3D (.RVT)", "Pemodelan Arsitektural, Struktural & Lembar Sheet", "#171138", "#3730a3"),
+        defaultCaption: "Model BIM Autodesk Revit"
+      },
+      {
+        id: "sketchup",
+        name: "SketchUp",
+        badge: ".SKP",
+        accept: ".skp",
+        role: "Studi Massa & Visualisasi 3D",
+        desc: "Eksplorasi bentuk fasad, komposisi material dinding, bukaan pencahayaan alami, dan penataan eksterior bangunan.",
+        defaultImg: makePreviewSvg("SketchUp — Studi Massa & 3D (.SKP)", "Fasad Bangunan, Material & Visualisasi Eksterior", "#1d1138", "#6d28d9"),
+        defaultCaption: "Visualisasi 3D SketchUp"
+      },
+      {
+        id: "excel",
+        name: "Microsoft Excel",
+        badge: ".XLSX / .XLS / .CSV",
+        accept: ".xlsx,.xls,.csv",
+        role: "Perhitungan Volume & Rencana Anggaran Biaya (RAB)",
+        desc: "Rekapitulasi volume galian tanah, pasangan batu kali, beton bertulang, serta perhitungan RAB yang sistematis.",
+        defaultImg: makePreviewSvg("Microsoft Excel — Volume & RAB", "Rekapitulasi Volume Pekerjaan & Estimasi Biaya Proyek", "#121836", "#1e40af"),
+        defaultCaption: "Rekapitulasi Volume & RAB Excel"
+      }
+    ];
+
+    // Splash & Typing effect
+    const splash = document.getElementById("splashScreen");
+    document.getElementById("enterSiteBtn").addEventListener("click", () => {
+      splash.classList.add("hidden");
+    });
+
+    const roles = [
+      "BIM & CAD Drafter · XI DPIB 3",
+      "2D Drafting · 3D Modeling · Volume & RAB",
+      "SMKN 1 Bukateja"
+    ];
+    let rIdx = 0;
+    let cIdx = 0;
+    let deleting = false;
+    const typedEl = document.getElementById("typedRole");
+
+    function typeLoop() {
+      const current = roles[rIdx];
+      if (!deleting) {
+        cIdx += 1;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1500);
+          return;
+        }
+      } else {
+        cIdx -= 1;
+        typedEl.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          rIdx = (rIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 45 : 75);
+    }
+    typeLoop();
+
+    // IndexedDB setup for Owner local uploads
+    const DB_NAME = "TaatPortfolioOwnerDB";
+    const DB_VERSION = 1;
+    let db = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains("app_images")) {
+            database.createObjectStore("app_images", { keyPath: "appId" });
+          }
+          if (!database.objectStoreNames.contains("app_files")) {
+            const store = database.createObjectStore("app_files", { keyPath: "id", autoIncrement: true });
+            store.createIndex("appId", "appId", { unique: false });
+          }
+        };
+        req.onsuccess = () => {
+          db = req.result;
+          resolve(db);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getImageRecord(appId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_images", "readonly");
+        const req = tx.objectStore("app_images").get(appId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function putImageRecord(appId, dataUrl, caption) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_images", "readwrite");
+        const req = tx.objectStore("app_images").put({ appId, dataUrl, caption });
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function removeImageRecord(appId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_images", "readwrite");
+        const req = tx.objectStore("app_images").delete(appId);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getFilesForApp(appId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_files", "readonly");
+        const idx = tx.objectStore("app_files").index("appId");
+        const req = idx.getAll(appId);
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getTotalLocalFilesCount() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_files", "readonly");
+        const req = tx.objectStore("app_files").count();
+        req.onsuccess = () => resolve(req.result || 0);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function insertFileRecord(appId, file) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_files", "readwrite");
+        const req = tx.objectStore("app_files").add({
+          appId,
+          name: file.name,
+          size: file.size,
+          blob: file,
+          date: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })
+        });
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function removeFileRecord(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("app_files", "readwrite");
+        const req = tx.objectStore("app_files").delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function wipeAllDB() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(["app_images", "app_files"], "readwrite");
+        tx.objectStore("app_images").clear();
+        tx.objectStore("app_files").clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function checkExt(fileName, app) {
+      const lower = fileName.toLowerCase();
+      const exts = app.accept.split(",").map((s) => s.trim().toLowerCase());
+      return exts.some((e) => lower.endsWith(e));
+    }
+
+    async function refreshImage(app) {
+      const rec = await getImageRecord(app.id);
+      const repoCfg = REPO_ASSETS[app.id] || {};
+      const img = document.getElementById(`img-${app.id}`);
+      const cap = document.getElementById(`cap-${app.id}`);
+      const resetBtn = document.getElementById(`reset-img-${app.id}`);
+
+      if (rec) {
+        img.src = rec.dataUrl;
+        img.alt = rec.caption;
+        cap.textContent = rec.caption;
+        resetBtn.style.visibility = "visible";
+      } else if (repoCfg.imageUrl) {
+        img.src = repoCfg.imageUrl;
+        img.alt = repoCfg.imageCaption || app.defaultCaption;
+        cap.textContent = repoCfg.imageCaption || app.defaultCaption;
+        resetBtn.style.visibility = "hidden";
+      } else {
+        img.src = app.defaultImg;
+        img.alt = app.defaultCaption;
+        cap.textContent = app.defaultCaption;
+        resetBtn.style.visibility = "hidden";
+      }
+    }
+
+    function getRepoFilesCount() {
+      return Object.values(REPO_ASSETS).reduce((acc, item) => acc + (item.files ? item.files.length : 0), 0);
+    }
+
+    async function refreshFiles(appId) {
+      const box = document.getElementById(`files-${appId}`);
+      const repoFiles = (REPO_ASSETS[appId] && REPO_ASSETS[appId].files) || [];
+      const localFiles = await getFilesForApp(appId);
+      const totalLocal = await getTotalLocalFilesCount();
+      document.getElementById("statUploadedFiles").textContent = String(totalLocal + getRepoFilesCount());
+
+      if (!repoFiles.length && !localFiles.length) {
+        box.innerHTML = `<div class="empty-msg">Belum ada berkas proyek yang ditautkan.</div>`;
+        return;
+      }
+
+      box.innerHTML = "";
+
+      // Static Repo Files (visible to all visitors)
+      repoFiles.forEach((rf) => {
+        const row = document.createElement("div");
+        row.className = "uploaded-item";
+        row.innerHTML = `
+          <div class="uploaded-info">
+            <div class="uploaded-name" title="${rf.name}">${rf.name}</div>
+            <div class="uploaded-meta">${rf.sizeLabel || "Berkas Proyek"} · Publik</div>
+          </div>
+          <div class="uploaded-actions">
+            <a class="btn btn-secondary btn-sm" href="${rf.url}" download>Unduh</a>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+
+      // Local Owner Uploaded Files
+      localFiles.forEach((f) => {
+        const row = document.createElement("div");
+        row.className = "uploaded-item";
+
+        const info = document.createElement("div");
+        info.className = "uploaded-info";
+        info.innerHTML = `
+          <div class="uploaded-name" title="${f.name}">${f.name}</div>
+          <div class="uploaded-meta">${formatSize(f.size)} · ${f.date}</div>
+        `;
+
+        const btns = document.createElement("div");
+        btns.className = "uploaded-actions";
+
+        const dl = document.createElement("button");
+        dl.type = "button";
+        dl.className = "btn btn-secondary btn-sm";
+        dl.textContent = "Unduh";
+        dl.addEventListener("click", () => {
+          const url = URL.createObjectURL(f.blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = f.name;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn btn-danger btn-sm owner-only";
+        del.textContent = "Hapus";
+        del.addEventListener("click", async () => {
+          await removeFileRecord(f.id);
+          await refreshFiles(appId);
+          showToast(`"${f.name}" dihapus.`);
+        });
+
+        btns.append(dl, del);
+        row.append(info, btns);
+        box.appendChild(row);
+      });
+    }
+
+    async function onUploadFiles(app, fileList) {
+      if (!document.body.classList.contains("owner-mode")) {
+        showToast("Hanya Owner yang dapat mengunggah berkas.");
+        return;
+      }
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      let ok = 0;
+      let bad = 0;
+      for (const f of files) {
+        if (checkExt(f.name, app)) {
+          await insertFileRecord(app.id, f);
+          ok += 1;
+        } else {
+          bad += 1;
+        }
+      }
+      await refreshFiles(app.id);
+
+      if (ok && !bad) {
+        showToast(`${ok} file ${app.name} ditambahkan.`);
+      } else if (ok && bad) {
+        showToast(`${ok} file ditambahkan, ${bad} file tidak sesuai format (${app.accept}).`);
+      } else {
+        showToast(`Gunakan format file ${app.name} (${app.accept}).`);
+      }
+    }
+
+    function renderAppsGrid() {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = "";
+
+      APPS.forEach((app) => {
+        const card = document.createElement("article");
+        card.className = "app-card";
+        card.innerHTML = `
+          <div class="app-top-bar">
+            <div class="app-title-group">
+              <span class="app-ext-badge">${app.badge}</span>
+              <div>
+                <h3>${app.name}</h3>
+                <small>${app.role}</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="single-img-wrap">
+            <img id="img-${app.id}" src="${app.defaultImg}" alt="${app.defaultCaption}" />
+          </div>
+
+          <div class="img-control-bar">
+            <span id="cap-${app.id}">${app.defaultCaption}</span>
+            <div class="img-control-btns owner-only">
+              <input type="file" id="img-file-${app.id}" accept="image/*" hidden />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-img-${app.id}">Ganti Gambar</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="reset-img-${app.id}" style="visibility:hidden;">Bawaan</button>
+            </div>
+          </div>
+
+          <div class="app-content">
+            <p class="app-summary">${app.desc}</p>
+
+            <!-- Owner-only upload dropzone -->
+            <div class="upload-box owner-only-block" id="drop-${app.id}">
+              <p>Unggah file ${app.name} (${app.badge}) — Khusus Owner</p>
+              <small>Seret &amp; lepas file atau pilih dari perangkat (${app.accept})</small>
+              <input type="file" id="file-inp-${app.id}" accept="${app.accept}" multiple hidden />
+              <button type="button" class="btn btn-primary btn-sm" id="pick-btn-${app.id}">Pilih File ${app.name}</button>
+            </div>
+
+            <div class="uploaded-list" id="files-${app.id}"></div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+
+        const imgEl = card.querySelector(`#img-${app.id}`);
+        imgEl.addEventListener("click", () => {
+          document.getElementById("modalTitle").textContent = `${app.name} — ${imgEl.alt}`;
+          document.getElementById("modalImage").src = imgEl.src;
+          document.getElementById("modalImage").alt = imgEl.alt;
+          document.getElementById("imgModal").classList.add("open");
+        });
+
+        const imgFile = card.querySelector(`#img-file-${app.id}`);
+        card.querySelector(`#btn-img-${app.id}`).addEventListener("click", () => imgFile.click());
+        imgFile.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            await putImageRecord(app.id, reader.result, file.name);
+            await refreshImage(app);
+            showToast(`Gambar ${app.name} diperbarui.`);
+          };
+          reader.readAsDataURL(file);
+          e.target.value = "";
+        });
+
+        card.querySelector(`#reset-img-${app.id}`).addEventListener("click", async () => {
+          await removeImageRecord(app.id);
+          await refreshImage(app);
+          showToast(`Gambar ${app.name} dikembalikan ke bawaan.`);
+        });
+
+        const fileInp = card.querySelector(`#file-inp-${app.id}`);
+        const drop = card.querySelector(`#drop-${app.id}`);
+        card.querySelector(`#pick-btn-${app.id}`).addEventListener("click", () => fileInp.click());
+        fileInp.addEventListener("change", async (e) => {
+          await onUploadFiles(app, e.target.files);
+          e.target.value = "";
+        });
+
+        drop.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          drop.classList.add("dragover");
+        });
+        drop.addEventListener("dragleave", () => {
+          drop.classList.remove("dragover");
+        });
+        drop.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          drop.classList.remove("dragover");
+          await onUploadFiles(app, e.dataTransfer.files);
+        });
+      });
+    }
+
+    // Tabs switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `panel-${target}`);
+        });
+      });
+    });
+
+    // Modal close
+    const modal = document.getElementById("imgModal");
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Reset all
+    document.getElementById("resetAllBtn").addEventListener("click", async () => {
+      await wipeAllDB();
+      for (const app of APPS) {
+        await refreshImage(app);
+        await refreshFiles(app.id);
+      }
+      showToast("Semua gambar dan file unggahan lokal telah direset.");
+    });
+
+    // Contact form
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+      const subject = encodeURIComponent(`Portofolio DPIB — Pesan dari ${name}`);
+      const body = encodeURIComponent(`Nama: ${name}
+Email: ${email}
+
+Pesan:
+${msg}`);
+      window.location.href = `mailto:subaktitaat@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("waDirectBtn").addEventListener("click", () => {
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+      if (!name || !msg) {
+        showToast("Isi nama dan pesan terlebih dahulu.");
+        return;
+      }
+      const txt = encodeURIComponent(`Halo Taat Subakti, saya ${name} (${email || "-"}).
+
+${msg}`);
+      window.open(`https://wa.me/6287832795170?text=${txt}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Visitor notes list
+    const NOTES_KEY = "taat_portfolio_notes_v1";
+    function getNotes() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function renderNotes() {
+      const wrap = document.getElementById("notesContainer");
+      const notes = getNotes();
+      if (!notes.length) {
+        wrap.innerHTML = `<div class="empty-msg" style="margin-top: 14px;">Belum ada catatan pengunjung.</div>`;
+        return;
+      }
+      wrap.innerHTML = "";
+      notes.forEach((n) => {
+        const div = document.createElement("div");
+        div.className = "note-item";
+        div.innerHTML = `
+          <div class="note-head">
+            <strong>${n.author}</strong>
+            <span>${n.time}</span>
+          </div>
+          <p>${n.text}</p>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    document.getElementById("noteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const author = document.getElementById("nAuthor").value.trim();
+      const text = document.getElementById("nText").value.trim();
+      if (!author || !text) return;
+      const notes = getNotes();
+      notes.unshift({
+        author,
+        text,
+        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      document.getElementById("nText").value = "";
+      renderNotes();
+      showToast("Catatan dikirim.");
+    });
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+    window.addEventListener("scroll", () => {
+      let currentId = "home";
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 140) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    }, { passive: true });
+
+    (async function boot() {
+      renderAppsGrid();
+      renderNotes();
+      initGsapWordHeadings();
+      await openDB();
+      for (const app of APPS) {
+        await refreshImage(app);
+        await refreshFiles(app.id);
+      }
+    })();
+  </script>
+</body>
+</html>
